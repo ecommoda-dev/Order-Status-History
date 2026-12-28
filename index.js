@@ -1,7 +1,8 @@
 // ═══════════════════════════════════════════════════════════════
 // metafields-change-log-worker — الحساب الجديد (ecommoda-dev)
-// v2.3.1
-// skills: worker-builder v3.8.0 · constants v3.1.0 — 24-09-2026
+// v2.4.0 (28-12-2026) — worker-builder v4.6.1: check-log-values.mjs → v3.2 بس. صفر تغيير منطق
+//   (حارس السر · parseInt · orderByClause · الطبقة ٥ موجودين من v2.3.x؛ مفيش شوبيفاي → مفيش OAuth/queryCost/diag app).
+// skills: worker-builder v4.6.1 · constants v3.1.0 — 28-12-2026
 // D1: DB (ecommoda-dev-logs) — Storage الرئيسي + Auth + Logging
 // Auth: Authorization: Bearer ${WORKER_SECRET}
 // ═══════════════════════════════════════════════════════════════
@@ -26,7 +27,7 @@
 // ══════════════════════════════════════════════════════
 
 const TOOL_NAME      = 'metafields_change';
-const WORKER_VERSION = '2.3.1';
+const WORKER_VERSION = '2.4.0';
 const ALLOWED_KEYS   = ['manual_status', 'status_2_r_e', 'payment', 'courier'];
 
 // ══════════════════════════════════════════════════════

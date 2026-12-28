@@ -2,11 +2,11 @@
 
 # سجل تغييرات حالة الأوردر (`Order-Status-History`)
 
-![version](https://img.shields.io/badge/version-v3.0.0-blue)
+![version](https://img.shields.io/badge/version-v3.1.0-blue)
 
 **بتعمل إيه:** تسجّل كل تغيير في حالة الأوردر (S1/S2/الدفع/الكوريير) في D1، وفيها شاشة دخول موظفين وجدول بحث بالفلاتر والترتيب والتصدير.
 **مين بيستخدمها:** أي موظف محتاج يراجع تاريخ تغييرات حالة أوردر معيّن.
-**الإصدار:** Worker `v2.4.0` · الواجهة `v3.0.0`
+**الإصدار:** Worker `v2.4.0` · الواجهة `v3.1.0`
 
 > ⚠️ **الاسم الداخلي في الكود مختلف عن اسم الريبو/الـ Worker:** الكود بيسمي
 > نفسه `metafields-change-log-worker` (موثّق في `ecommoda-constants` §7) —
@@ -113,15 +113,26 @@ git show b4a0cb5:2.0..0.html     # نسخة أقدم محفوظة باسم مر�
 | المهارة | الإصدار وقت آخر تعديل |
 |---|---|
 | ecommoda-worker-builder | v4.6.1 |
-| ecommoda-html-builder | v7.0.0 |
+| ecommoda-html-builder | v10.7.0 |
 | ecommoda-constants | v3.1.0 |
 
-آخر مطابقة: 28-12-2026 · `index.js` v2.4.0 (`worker-builder` بس) · `index.html` v3.0.0 (من 24-09-2026)
+آخر مطابقة: 28-12-2026 · `index.js` v2.4.0 (`worker-builder` بس) · `index.html` v3.1.0 (`html-builder` v10.7.0)
 🔴 معلّقة: بند واحد — **تسجيل السجل على الحذف** (تحت في "مسائل مفتوحة")، متوقّف
 على تسجيل قيمة `type` جديدة في `ecommoda-constants` §7. باقي بنود المعايير
 اتقفلت كلها في التسليم ده.
 
 ## مسائل مفتوحة
+
+### ✅ الواجهة v3.1.0 (28-12-2026) — مزامنة مع `ecommoda-html-builder` v10.7.0
+
+- **محرّك الجدول: `EcoTable` v1.0.0** (server) — القسم القديم (فلاتر فوق الجدول · `msState` · `toggleSort` · الصفحات) اتشال.
+  الأعمدة: الأوردر (`search`) · Metafield Key (`keys`) · القيمة الجديدة (`values`) · التاريخ (`dateFrom`/`dateTo`) · الوقت —
+  نفس باراميترات `get_logs*` بالحرف، والترتيب بمفاتيح `LOG_SORT_COLUMNS`. قوايم الفلاتر من `get_filter_options` بـ TTL ١٠ د (`setItems`).
+  الحذف من زرار الصف (`data-et-act="del"`) → نفس `openConfirmDelete` و`DELETE /log` بجسم `{ id }` **نص** زي الأول بالظبط.
+  التصدير بـ `logTable.params()` وبانر القصّ جوّه المحرّك.
+- الخروج التلقائي (#52) · نافذة الإعدادات (#54) · فحص النظام الموحّد (#55) · شاشة الدخول (#58/#59: chips · «الرقم السري» ·
+  ترتيب الرسالة · القفل على `get_employees`/`check_employee`) · `--text-secondary`/`--text-muted` = `#4b5563` (#48).
+- `MIN_WORKER_VERSION` ما اتغيّرش (`2.3.0`) — مفيش endpoint ولا حقل جديد.
 
 ### ✅ v2.4.0 (28-12-2026) — مزامنة مع `ecommoda-worker-builder` v4.6.1
 
@@ -234,7 +245,9 @@ UTC+2 (لو الـ Worker اتغيّر يوم ٦ مايو) أو UTC+3 (لو ال
 
 🔴 **ممنوع backfill للكتلة A** من غير حسم الإزاحة من مصدر خارج D1.
 
-آخر تحديث: 28-12-2026 — Worker v2.4.0: `check-log-values.mjs` → v3.2 ومراجعة بنود `worker-builder` لحد v4.6.1 (صفر تغيير منطق).
+آخر تحديث: 28-12-2026 — الواجهة v3.1.0: `ecommoda-html-builder` v10.7.0 (الجدول على `EcoTable` · الخروج التلقائي · الإعدادات وفحص النظام) — صفر تعديل في الـ Worker.
+
+آخر تحديث قبله: 28-12-2026 — Worker v2.4.0: `check-log-values.mjs` → v3.2 ومراجعة بنود `worker-builder` لحد v4.6.1 (صفر تغيير منطق).
 
 آخر تحديث سابق: 17-09-2026 — 16:30
 
